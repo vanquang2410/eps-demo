@@ -10,7 +10,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-  public class EpsLeadEntity {
+public class EpsLeadEntity {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)

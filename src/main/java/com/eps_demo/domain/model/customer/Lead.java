@@ -39,4 +39,22 @@ public class Lead {
         .status(spec.getStatus())
         .build();
   }
+
+  public static Lead toDomain(Long id, String fullName, String phone, String email, String city,
+      String source,
+      String campaign, String rating, String description, Integer status) {
+
+    return Lead.builder()
+        .id(id)
+        .fullName(fullName)
+        .phone(phone)
+        .city(city)
+        .source(source)
+        .campaign(campaign)
+        .email(email)
+        .rating(rating)
+        .description(description)
+        .status(status)
+        .build();
+  }
 }

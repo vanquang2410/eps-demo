@@ -1,7 +1,7 @@
 package com.eps_demo.adapter.facade;
 
 
-import com.eps_demo.adapter.inbound.rest.dto.request.CreateLeadRequest;
+import com.eps_demo.adapter.inbound.rest.dto.request.EpcLeadRequest;
 import com.eps_demo.application.inbound.CreateLeadUseCase;
 import com.eps_demo.application.inbound.command.EpsLeadCommand;
 import lombok.RequiredArgsConstructor;
@@ -15,13 +15,19 @@ public class EpsLeadFacade {
 
   private final CreateLeadUseCase createLeadUseCase;
 
-  public Boolean createLead(CreateLeadRequest request){
+  public Boolean createLead(EpcLeadRequest request){
     EpsLeadCommand epsLeadCommand = convertToPoolStepCommand(request);
     createLeadUseCase.create(epsLeadCommand);
     return Boolean.TRUE;
   }
 
-  private static EpsLeadCommand convertToPoolStepCommand(CreateLeadRequest request) {
+  public Boolean updateLead(EpcLeadRequest request){
+    EpsLeadCommand epsLeadCommand = convertToPoolStepCommand(request);
+    createLeadUseCase.update(epsLeadCommand);
+    return Boolean.TRUE;
+  }
+
+  private static EpsLeadCommand convertToPoolStepCommand(EpcLeadRequest request) {
     return EpsLeadCommand.builder()
         .fullName(request.getFullName())
         .phone(request.getPhone())

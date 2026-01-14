@@ -1,10 +1,12 @@
 package com.eps_demo.adapter.inbound.rest;
 
 import com.eps_demo.adapter.facade.EpsLeadFacade;
-import com.eps_demo.adapter.inbound.rest.dto.request.CreateLeadRequest;
+import com.eps_demo.adapter.inbound.rest.dto.request.EpcLeadRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,8 +21,18 @@ public class EpsLeadController {
 
   @PostMapping
   public ResponseEntity<Boolean> create(
-       @RequestBody CreateLeadRequest request) {
+       @RequestBody EpcLeadRequest request) {
 
     return ResponseEntity.ok(epsLeadFacade.createLead(request));
   }
+
+  @PutMapping("/{id}")
+  public ResponseEntity<Boolean> update(
+      @RequestBody EpcLeadRequest request,
+      @PathVariable Long id) {
+
+    request.setId(id);
+    return ResponseEntity.ok(epsLeadFacade.updateLead(request));
+  }
+
 }
