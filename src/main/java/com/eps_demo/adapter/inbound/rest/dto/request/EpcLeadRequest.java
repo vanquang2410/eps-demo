@@ -10,15 +10,33 @@ public class EpcLeadRequest {
 
   @JsonIgnore
   private Long id;
-  private String fullName;
+  private String customerName;
   private String phone;
   private String email;
-  private String city;
+  private String customerType;
+  private boolean hasCar;
+  private String note;
+  private EpcContactCareRequest care;
+  private EpsMarketingDetailRequest marketing;
 
-  private String source;
-  private String campaign;
-  private String rating;
-  private String description;
+  @Getter
+  @Setter
+  public static class EpcContactCareRequest{
+    @JsonIgnore
+    private Long id;
+    private String sourceGroup;
+    private String sourceName;
+    private String company;
+    private String showroom;
+  }
 
-  private Integer status;
+  @Getter
+  @Setter
+  public static class EpsMarketingDetailRequest{
+    @JsonIgnore
+    private Long id;
+    private String event;
+    private String campaign;
+    private String promotion;
+  }
 }

@@ -1,5 +1,7 @@
 package com.eps_demo.application.inbound.command;
 
+import com.eps_demo.domain.model.customer.ContactCareDetailSpec;
+import com.eps_demo.domain.model.customer.MarketingDetailSpec;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -12,17 +14,16 @@ import lombok.Setter;
 @NoArgsConstructor
 @Builder
 public class EpsLeadCommand {
-  public Long id;
+  private Long id;
+  private String customerName;
+  private String phone;
+  private String email;
+  private String customerType;
+  private boolean hasCar;
+  private String note;
 
-  public String fullName;
-  public String phone;
-  public String email;
-  public String city;
+  // Thông tin chăm sóc
+  private EpsContactCareCommand care;
 
-  public String source;
-  public String campaign;
-  public String rating;
-  public String description;
-
-  public Integer status;
+  private EpsMarketingDetailCommand marketing;
 }

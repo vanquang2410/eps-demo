@@ -9,4 +9,6 @@ public interface LeadRepository {
   void update(Lead lead);
 
   Lead findById(Long id);
+
+  void delete(Lead lead);
 }

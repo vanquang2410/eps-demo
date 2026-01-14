@@ -7,4 +7,7 @@ public interface CreateLeadUseCase {
   void create(EpsLeadCommand epsLeadCommand);
 
   void update(EpsLeadCommand epsLeadCommand);
+
+  void delete(Long id);
+
 }

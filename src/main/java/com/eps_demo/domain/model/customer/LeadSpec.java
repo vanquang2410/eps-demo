@@ -8,17 +8,16 @@ import lombok.Setter;
 @Getter
 @Setter
 public class LeadSpec {
-  public Long id;
+  private Long id;
+  private String customerName;
+  private String phone;
+  private String email;
+  private String customerType;
+  private boolean hasCar;
+  private String note;
 
-  public String fullName;
-  public String phone;
-  public String email;
-  public String city;
+  // Thông tin chăm sóc
+  private ContactCareDetailSpec detail;
 
-  public String source;
-  public String campaign;
-  public String rating;
-  public String description;
-
-  public Integer status;
+  private MarketingDetailSpec marketing;
 }

@@ -32,4 +32,13 @@ public class CreateLeadUseCaseImpl implements CreateLeadUseCase {
     Lead leadUpdate = Lead.create(spec);
     leadRepository.update(leadUpdate);
   }
+
+  @Override
+  public void delete(Long id) {
+    Lead lead = leadRepository.findById(id);
+    if (Objects.isNull(lead)){
+      throw new RuntimeException("Lead Not Found");
+    }
+    leadRepository.delete(lead);
+  }
 }

@@ -2,7 +2,9 @@ package com.eps_demo.adapter.config;
 
 import com.eps_demo.adapter.inbound.rest.mapper.EpsLeadMapperImpl;
 import com.eps_demo.adapter.persistence.EpsLeadRepositoryImpl;
+import com.eps_demo.adapter.persistence.JpaContactCareDetailEntityRepository;
 import com.eps_demo.adapter.persistence.JpaEpsLeadRepository;
+import com.eps_demo.adapter.persistence.JpaEpsMarketingDetailRepository;
 import com.eps_demo.application.inbound.CreateLeadUseCase;
 import com.eps_demo.application.mapper.EpsLeadMapper;
 import com.eps_demo.application.usecase.CreateLeadUseCaseImpl;
@@ -19,7 +21,9 @@ public class AdapterConfiguration {
   }
 
   @Bean
-  LeadRepository leadRepository (JpaEpsLeadRepository epsLeadRepository){
-    return new EpsLeadRepositoryImpl(epsLeadRepository);
+  LeadRepository leadRepository (JpaEpsLeadRepository epsLeadRepository,
+      JpaEpsMarketingDetailRepository epsMarketingDetailRepository,
+      JpaContactCareDetailEntityRepository contactCareDetailEntityRepository){
+    return new EpsLeadRepositoryImpl(epsLeadRepository, epsMarketingDetailRepository, contactCareDetailEntityRepository);
   }
 }

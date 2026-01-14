@@ -16,8 +16,8 @@ public class EpsLeadEntity {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
-  @Column(name = "full_name", nullable = false, length = 255)
-  private String fullName;
+  @Column(name = "customer_name", nullable = false, length = 255)
+  private String customerName;
 
   @Column(name = "phone", length = 20)
   private String phone;
@@ -25,21 +25,13 @@ public class EpsLeadEntity {
   @Column(name = "email", length = 255)
   private String email;
 
-  @Column(name = "city", length = 100)
-  private String city;
+  @Column(name = "customer_type", length = 50)
+  private String customerType;
 
-  @Column(name = "source", length = 100)
-  private String source;
+  @Column(name = "has_car", nullable = false)
+  private boolean hasCar;
 
-  @Column(name = "campaign", length = 100)
-  private String campaign;
+  @Column(name = "note", length = 50)
+  private String note;
 
-  @Column(name = "rating", length = 50)
-  private String rating;
-
-  @Column(name = "description", columnDefinition = "TEXT")
-  private String description;
-
-  @Column(name = "status")
-  private Integer status;
 }
